@@ -1,0 +1,19 @@
+QwenPaw  #9373  |  Linux ARM64  |  d11325444918 baseline
+$ cd console
+$ node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/pages/Settings/SkillPool/useSkillPool.test.tsx
+     × keeps unknown dates last, resolves ties by name and remembers the order 86ms
+TypeError: result.current.setSortOrder is not a function
+ Test Files  1 failed (1)
+      Tests  1 failed | 108 passed (109)
+   Start at  17:32:27
+   Duration  9.18s (transform 446ms, setup 132ms, import 589ms, tests 7.45s, environment 840ms)
+exit 1
+
+QwenPaw  #9373  |  Linux ARM64  |  d11325444918 + local patch
+$ cd console
+$ node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/pages/Settings/SkillPool/useSkillPool.test.tsx
+ Test Files  1 passed (1)
+      Tests  109 passed (109)
+   Start at  17:35:13
+   Duration  8.96s (transform 450ms, setup 131ms, import 571ms, tests 7.10s, environment 990ms)
+exit 0

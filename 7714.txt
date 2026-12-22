@@ -1,0 +1,19 @@
+QwenPaw  #7714  |  Linux ARM64  |  d11325444918 baseline
+$ cd console
+$ node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/stores/loopStore.test.ts src/components/LoopInput/LoopModeSelector.test.tsx
+     × applies only on a new chat and keeps temporary changes separate 4ms
+TypeError: store.saveDefaultMode is not a function
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 36 passed (37)
+   Start at  17:32:37
+   Duration  11.07s (transform 4.06s, setup 150ms, import 7.72s, tests 1.72s, environment 1.21s)
+exit 1
+
+QwenPaw  #7714  |  Linux ARM64  |  d11325444918 + local patch
+$ cd console
+$ node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/stores/loopStore.test.ts src/components/LoopInput/LoopModeSelector.test.tsx
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+   Start at  17:35:25
+   Duration  11.73s (transform 3.69s, setup 159ms, import 7.58s, tests 2.18s, environment 1.49s)
+exit 0

@@ -1,0 +1,31 @@
+QwenPaw  #9320  |  Linux ARM64  |  d11325444918 baseline
+$ python -m pytest -q --tb=short tests/unit/cli/test_cli_update.py
+E   AssertionError: assert 1 == 0
+E   AssertionError: Expected 'mock' to be called once. Called 0 times.
+FAILED tests/unit/cli/test_cli_update.py::test_uv_venv_bootstraps_missing_pip_then_rechecks[True]
+FAILED tests/unit/cli/test_cli_update.py::test_uv_venv_bootstraps_missing_pip_then_rechecks[False]
+2 failed, 45 passed in 8.34s
+exit 1
+
+Offline smoke check
+Isolated updater functions | Python 3.12.16 | uv metadata, no uv, no pip | offline fixture wheel
+[qwenpaw] Update failed: pip is missing from the update environment
+exit=1
+
+QwenPaw  #9320  |  Linux ARM64  |  d11325444918 + local patch
+$ python -m pytest -q --tb=short tests/unit/cli/test_cli_update.py
+47 passed in 4.42s
+exit 0
+
+Offline smoke check
+Isolated updater functions | Python 3.12.16 | uv metadata, no uv, no pip | offline fixture wheel
+[qwenpaw] Seeding pip in the uv environment
+Successfully installed pip-26.3.1
+Successfully installed smoke-fixture-1.0
+Installed fixture import passed
+exit=0
+
+Compatibility limit on the separate Python 3.11.17 fixture
+Successfully installed pip-24.0 setuptools-79.0.1
+[qwenpaw] Update failed: Unsafe pip at $CHECKOUT/seed-fixture/bin/python; requires >= 26.2.2. Upgrade this installer or update QwenPaw Desktop.
+worker exit 1
