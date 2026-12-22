@@ -277,8 +277,8 @@
             "label": "Image API Key",
             "type": "password",
             "required": false,
-            "placeholder": "sk-...",
-            "help": "Leave blank to use the saved Creator image key or an environment variable such as IMAGE_API_KEY."
+            "placeholder": "Optional",
+            "help": "If blank, Creator checks its saved image key first, then the provider’s environment variable, then IMAGE_API_KEY."
           },
           {
             "name": "base_url",

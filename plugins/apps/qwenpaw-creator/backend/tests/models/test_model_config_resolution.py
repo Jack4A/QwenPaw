@@ -68,6 +68,13 @@ def test_image_tool_allows_clearing_key_to_use_environment(
     monkeypatch.setenv("IMAGE_API_KEY", "env-key")
     with _tool_configs({name: {"api_key": ""}}):
         assert OpenAIImageModel.from_config().api_key == "env-key"
+        monkeypatch.setenv("OPENAI_IMAGE_API_KEY", "provider-key")
+        assert OpenAIImageModel.from_config().api_key == "provider-key"
+        _patch_user_config(
+            monkeypatch,
+            {"image": {"enabled": True, "api_key": "saved-key"}},
+        )
+        assert OpenAIImageModel.from_config().api_key == "saved-key"
     with _tool_configs({name: {"api_key": "tool-key"}}):
         assert OpenAIImageModel.from_config().api_key == "tool-key"
 
