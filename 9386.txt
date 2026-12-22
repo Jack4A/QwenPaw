@@ -1,0 +1,13 @@
+QwenPaw PR #9386 | before | a80a083ec234 | tests dc75788c417e
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k background_fork_submission_response tests/unit/agents/tools/test_agent_management.py
+FAILED tests/unit/agents/tools/test_agent_management.py::test_background_fork_submission_response[409-None] - AssertionError: assert 'ERROR: busy\...kground mode.' == 'ERROR: busy'
+FAILED tests/unit/agents/tools/test_agent_management.py::test_background_fork_submission_response[200-post] - TimeoutError
+FAILED tests/unit/agents/tools/test_agent_management.py::test_background_fork_submission_response[409-post] - TimeoutError
+4 failed, 1 passed, 98 deselected in 16.03s
+exit 1
+
+QwenPaw PR #9386 | after | dc75788c417e | tests dc75788c417e
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k background_fork_submission_response tests/unit/agents/tools/test_agent_management.py
+.....                                                                    [100%]
+5 passed, 98 deselected in 2.62s
+exit 0

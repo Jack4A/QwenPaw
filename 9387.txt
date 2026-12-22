@@ -1,0 +1,13 @@
+QwenPaw PR #9387 | before | b00e36b07a8c | tests 66d156cec290
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k 'invalid_batch_task or json_batch_preserves' tests/unit/agents/tools/test_agent_management.py
+FAILED tests/unit/agents/tools/test_agent_management.py::test_invalid_batch_task_prevents_all_dispatch[False-None] - AssertionError: Expected 'mock' to not have been called. Called 1 times.
+FAILED tests/unit/agents/tools/test_agent_management.py::test_invalid_batch_task_prevents_all_dispatch[False-123] - AssertionError: Expected 'mock' to not have been called. Called 1 times.
+FAILED tests/unit/agents/tools/test_agent_management.py::test_invalid_batch_task_prevents_all_dispatch[False-False] - AssertionError: Expected 'mock' to not have been called. Called 1 times.
+10 failed, 5 passed, 82 deselected in 2.18s
+exit 1
+
+QwenPaw PR #9387 | after | 66d156cec290 | tests 66d156cec290
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k 'invalid_batch_task or json_batch_preserves' tests/unit/agents/tools/test_agent_management.py
+...............                                                          [100%]
+15 passed, 82 deselected in 0.73s
+exit 0

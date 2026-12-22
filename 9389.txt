@@ -1,0 +1,13 @@
+QwenPaw PR #9389 | before | b00e36b07a8c | tests 951bae8e7a82
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k model_inherit tests/unit/agents/test_create_model_and_formatter_override.py tests/unit/runtime/test_model_command_handler.py
+FAILED tests/unit/runtime/test_model_command_handler.py::TestConversationOverrides::test_model_inherit_without_saved_selection_keeps_thinking - AssertionError: assert 'already' in '**Invalid Format**\n\nPlease use form…
+FAILED tests/unit/runtime/test_model_command_handler.py::test_model_inherit_recovers_only_the_current_chat[feishu] - AssertionError: assert '/model inherit' in '**Current Model** (session override)\n\nProvider: `disabl…
+FAILED tests/unit/runtime/test_model_command_handler.py::test_model_inherit_recovers_only_the_current_chat[console] - AssertionError: assert '/model inherit' in '**Current Model** (session override)\n\nProvider: `disab…
+3 failed, 1 passed, 96 deselected in 0.57s
+exit 1
+
+QwenPaw PR #9389 | after | 951bae8e7a82 | tests 951bae8e7a82
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k model_inherit tests/unit/agents/test_create_model_and_formatter_override.py tests/unit/runtime/test_model_command_handler.py
+....                                                                     [100%]
+4 passed, 96 deselected in 0.54s
+exit 0

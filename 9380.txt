@@ -1,0 +1,11 @@
+QwenPaw PR #9380 | before | b00e36b07a8c | tests 20b08edfcaeb
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k dependency_installer_security_versions tests/unit/plugins/test_loader_dep_probing.py
+FAILED tests/unit/plugins/test_loader_dep_probing.py::test_dependency_installer_security_versions[pip-26.2.1-False] - assert False
+1 failed, 3 passed, 114 deselected in 0.92s
+exit 1
+
+QwenPaw PR #9380 | after | 20b08edfcaeb | tests 20b08edfcaeb
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k dependency_installer_security_versions tests/unit/plugins/test_loader_dep_probing.py
+....                                                                     [100%]
+4 passed, 114 deselected in 0.78s
+exit 0

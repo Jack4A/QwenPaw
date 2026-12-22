@@ -1,0 +1,15 @@
+QwenPaw PR #9388 | before | b00e36b07a8c | tests 6e424ec5442a
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k 'mission_worktree_instructions or mission_merges_completed' tests/unit/loop/test_mission_settings.py
+E       - If stuck (same error 3× on same story), ask the user.
+E       - If stuck (same error 3× on same story), ask the user.
+FAILED tests/unit/loop/test_mission_settings.py::test_mission_worktree_instructions[git_context0] - assert 'cd /source' not in 'You are now... the user.\n'
+FAILED tests/unit/loop/test_mission_settings.py::test_mission_worktree_instructions[git_context1] - assert 'cd /source' not in 'You are now... the user.\n'
+FAILED tests/unit/loop/test_mission_settings.py::test_mission_worktree_instructions[git_context2] - assert 'cd /source' not in 'You are now... the user.\n'
+4 failed, 5 deselected in 0.91s
+exit 1
+
+QwenPaw PR #9388 | after | 6e424ec5442a | tests 6e424ec5442a
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k 'mission_worktree_instructions or mission_merges_completed' tests/unit/loop/test_mission_settings.py
+....                                                                     [100%]
+4 passed, 5 deselected in 0.27s
+exit 0

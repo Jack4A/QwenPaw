@@ -1,0 +1,27 @@
+QwenPaw PR #9381 | before | b00e36b07a8c | tests 4a3b516c83b9
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k preview_decodes_encoded_filesystem_path_once tests/unit/app/routers/test_files_preview_paths.py
+FAILED tests/unit/app/routers/test_files_preview_paths.py::test_preview_decodes_encoded_filesystem_path_once[media%201] - assert 404 == 200
+1 failed, 4 passed in 1.79s
+exit 1
+QwenPaw PR #9381 | before | b00e36b07a8c | tests 4a3b516c83b9
+$ node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/api/modules/chat.test.ts src/components/Chat/ToolCards/shared/utils.toDisplayUrl.test.ts src/pages/Chat/attachmentBasePath.test.ts src/pages/Chat/utils.test.ts
+     × preserves the filesystem path under media#1 during URL transport 49ms
+     × preserves the filesystem path under media?1 during URL transport 1ms
+ Test Files  4 failed (4)
+      Tests  14 failed | 90 passed (104)
+   Start at  15:46:17
+   Duration  16.63s (transform 1.08s, setup 1.39s, import 1.11s, tests 317ms, environment 11.59s)
+exit 1
+
+QwenPaw PR #9381 | after | 4a3b516c83b9 | tests 4a3b516c83b9
+$ python -m pytest -q -o faulthandler_timeout=12 --tb=short --disable-warnings -k preview_decodes_encoded_filesystem_path_once tests/unit/app/routers/test_files_preview_paths.py
+.....                                                                    [100%]
+5 passed in 1.80s
+exit 0
+QwenPaw PR #9381 | after | 4a3b516c83b9 | tests 4a3b516c83b9
+$ node node_modules/vitest/vitest.mjs run --maxWorkers=1 src/api/modules/chat.test.ts src/components/Chat/ToolCards/shared/utils.toDisplayUrl.test.ts src/pages/Chat/attachmentBasePath.test.ts src/pages/Chat/utils.test.ts
+ Test Files  4 passed (4)
+      Tests  104 passed (104)
+   Start at  15:46:51
+   Duration  6.00s (transform 672ms, setup 685ms, import 662ms, tests 195ms, environment 3.67s)
+exit 0
