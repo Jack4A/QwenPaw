@@ -1,0 +1,12 @@
+before queued [('POST', 200), ('GET', 200)] registry pending bound True watchdogs 1
+console chat count 1 ['/model']
+after queued [] registry failed bound False watchdogs 0
+console chat count 0 []
+before inflight [('POST', 200), ('GET', 200)] registry pending bound True watchdogs 1
+before bad-timeout [('POST', 400)] registry pending bound False watchdogs 0
+before missing [('POST', 404)] registry pending bound False watchdogs 0
+before wrong-owner [('POST', 403)] registry pending bound False watchdogs 0
+after inflight [('POST', 200), ('GET', 200)] registry pending bound True watchdogs 1
+after bad-timeout [('POST', 400)] registry failed bound False watchdogs 0
+after missing [('POST', 404)] registry failed bound False watchdogs 0
+after wrong-owner [('POST', 403)] registry failed bound False watchdogs 0
