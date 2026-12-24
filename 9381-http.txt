@@ -1,0 +1,24 @@
+before Runtime upload.png GET 200 HEAD 200 exact bytes True
+before Hub upload.png GET 500 HEAD 500 exact bytes False
+before Runtime report #1.txt GET 200 HEAD 200 exact bytes True
+before Hub report #1.txt GET 500 HEAD 500 exact bytes False
+before Runtime notes?new.txt GET 200 HEAD 200 exact bytes True
+before Hub notes?new.txt GET 500 HEAD 500 exact bytes False
+before Runtime literal%20file.txt GET 200 HEAD 200 exact bytes True
+before Hub literal%20file.txt GET 500 HEAD 500 exact bytes False
+before Runtime literal file.txt GET 200 HEAD 200 exact bytes True
+before Hub literal file.txt GET 500 HEAD 500 exact bytes False
+before Runtime 中文.txt GET 200 HEAD 200 exact bytes True
+before Hub 中文.txt GET 500 HEAD 500 exact bytes False
+after Runtime upload.png GET 200 HEAD 200 exact bytes True
+after Hub upload.png GET 200 HEAD 200 exact bytes True
+after Runtime report #1.txt GET 200 HEAD 200 exact bytes True
+after Hub report #1.txt GET 200 HEAD 200 exact bytes True
+after Runtime notes?new.txt GET 200 HEAD 200 exact bytes True
+after Hub notes?new.txt GET 200 HEAD 200 exact bytes True
+after Runtime literal%20file.txt GET 200 HEAD 200 exact bytes True
+after Hub literal%20file.txt GET 200 HEAD 200 exact bytes True
+after Runtime literal file.txt GET 200 HEAD 200 exact bytes True
+after Hub literal file.txt GET 200 HEAD 200 exact bytes True
+after Runtime 中文.txt GET 200 HEAD 200 exact bytes True
+after Hub 中文.txt GET 200 HEAD 200 exact bytes True
