@@ -1,0 +1,9 @@
+[Mission] 1/2 stories passed. 1 remaining:
+  - US-002: Export records to CSV
+
+Continue with the **worker - verifier** pipeline:
+1. Dispatch **workers** for remaining
+2. Dispatch **verifiers** for completed
+3. Update prd.json passes accordingly
+
+Max iterations: 8
